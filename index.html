@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokepontos - Sistema de Pontuação</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-buttons">
+                <button id="btn-exportar" class="btn-header-icon" title="Exportar dados em CSV">📥</button>
+                <button id="btn-reiniciar" class="btn-header-icon" title="Reiniciar sistema">⚙️</button>
+            </div>
+            <div class="header-content">
+                <div>
+                    <h1>Poképontos</h1>
+                    <p>Sistema de Controle de Pontuação de Alunos em Atividades</p>
+                </div>
+            </div>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="cadastro">Cadastro de Aluno</button>
+            <button class="tab-btn" data-tab="atividades">Atividades</button>
+            <button class="tab-btn" data-tab="ranking">Ranking Geral</button>
+            <button class="tab-btn" data-tab="tipos">Ranking por Tipo</button>
+        </nav>
+
+        <!-- TAB: Cadastro de Aluno -->
+        <section id="cadastro" class="tab-content active">
+            <h2>Cadastro de Novo Aluno</h2>
+            <form id="form-cadastro">
+                <div class="form-group">
+                    <label for="codigo">Código do Aluno:</label>
+                    <input type="text" id="codigo" name="codigo" readonly placeholder="Será gerado automaticamente">
+                </div>
+                <div class="form-group">
+                    <label for="nome">Nome do Aluno:</label>
+                    <input type="text" id="nome" name="nome" required placeholder="Digite o nome">
+                </div>
+                <div class="form-group">
+                    <label for="tipo_pokemon">Escolha seu Tipo de Pokémon:</label>
+                    <div class="pokemon-choices">
+                        <div class="pokemon-option">
+                            <input type="radio" id="agua" name="tipo_pokemon" value="agua" required>
+                            <label for="agua" class="pokemon-label">
+                                <span class="pokemon-type">Água</span>
+                            </label>
+                        </div>
+                        <div class="pokemon-option">
+                            <input type="radio" id="fogo" name="tipo_pokemon" value="fogo">
+                            <label for="fogo" class="pokemon-label">
+                                <span class="pokemon-type">Fogo</span>
+                            </label>
+                        </div>
+                        <div class="pokemon-option">
+                            <input type="radio" id="planta" name="tipo_pokemon" value="planta">
+                            <label for="planta" class="pokemon-label">
+                                <span class="pokemon-type">Planta</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Cadastrar Aluno</button>
+            </form>
+        </section>
+
+        <!-- TAB: Atividades -->
+        <section id="atividades" class="tab-content">
+            <h2>Registrar Atividade</h2>
+            
+            <div id="info-atividade" class="info-atividade" style="display: none;">
+                <div class="atividade-header">
+                    <div>
+                        <h3 id="nome-atividade-display"></h3>
+                        <p>Pontuação Máxima: <span id="pontuacao-maxima-display"></span></p>
+                    </div>
+                    <button id="btn-nova-atividade" class="btn-secondary">Nova Atividade</button>
+                </div>
+            </div>
+
+            <form id="form-atividade" style="display: block;">
+                <div class="form-group">
+                    <label for="nome-atividade">Nome da Atividade:</label>
+                    <input type="text" id="nome-atividade" name="nome_atividade" required placeholder="Ex: Exercício 1">
+                </div>
+                <div class="form-group">
+                    <label for="pontuacao-maxima">Pontuação Máxima:</label>
+                    <input type="number" id="pontuacao-maxima" name="pontuacao_maxima" required placeholder="Ex: 100" min="0">
+                </div>
+                <button type="submit" class="btn-primary">Iniciar Registro de Atividade</button>
+            </form>
+
+            <div id="alunos-registros" class="alunos-registros" style="display: none;">
+                <h3>Registrar Pontos dos Alunos</h3>
+                <div id="lista-alunos-registros"></div>
+                <button id="btn-salvar-registros" class="btn-primary">Salvar Registros de Pontos</button>
+            </div>
+        </section>
+
+        <!-- TAB: Ranking Geral -->
+        <section id="ranking" class="tab-content">
+            <h2>Ranking Geral de Pontuação</h2>
+            <div id="ranking-geral" class="ranking-container"></div>
+        </section>
+
+        <!-- TAB: Ranking por Tipo -->
+        <section id="tipos" class="tab-content">
+            <h2>Ranking por Tipo de Pokémon</h2>
+            <div id="ranking-tipos" class="ranking-tipos-container"></div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Pokepontos - Sistema de Pontuação de Alunos</p>
+            <p>Desenvolvido por Jonatha Carvalho</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
